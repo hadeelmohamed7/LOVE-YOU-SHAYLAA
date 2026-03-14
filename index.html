@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>My Shaylaa</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-150px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:float 10s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+.balloon:nth-child(1){left:10%;background:#ff4d6d;animation-duration:9s}
+.balloon:nth-child(2){left:30%;background:#ffa502;animation-duration:11s}
+.balloon:nth-child(3){left:50%;background:#2ed573;animation-duration:8s}
+.balloon:nth-child(4){left:70%;background:#1e90ff;animation-duration:10s}
+.balloon:nth-child(5){left:90%;background:#ff6b81;animation-duration:12s}
+
+/* envelope */
+
+.envelope{
+width:320px;
+height:220px;
+background:white;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:110px solid #ff4d6d;
+}
+
+.letter{
+position:absolute;
+bottom:0;
+left:20px;
+width:280px;
+height:0;
+background:white;
+overflow:hidden;
+transition:1s;
+padding:0 20px;
+border-radius:10px;
+}
+
+.envelope.open .letter{
+height:420px;
+bottom:120px;
+overflow:auto;
+padding-top:15px;
+}
+
+h1{
+color:#ff4d6d;
+text-align:center;
+}
+
+p{
+font-size:14px;
+line-height:1.8;
+text-align:center;
+}
+
+/* cake */
+
+.cake{
+margin-top:30px;
+font-size:60px;
+}
+
+/* date */
+
+.date{
+margin-top:10px;
+font-size:20px;
+color:#444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<div class="envelope" onclick="openLetter()">
+
+<div class="letter">
+
+<h1>Happy Birthday 🎉</h1>
+
+<p>
+
+انتي أجمل حاجة حصلت لي في الدنيا،  
+والاكتفاء بيك أجمل شعور حسه قلبي. وجودك في حياتي ما كان مجرد صدفة،  
+كان نعمة كبيرة ربنا اختار يهديني ليها وخلى روحي تلقى مكانها الحقيقي جنبك.
+
+كل عام وروحي فيك فرحانة،  
+وكل عام وانتي الدعوة البرددها في قلبي قبل لساني.  
+كل سنة وانتي النعمة الجاية من سابع سما،  
+والطمأنينة البتخليني أحس إن الدنيا مهما تعبتنا لسه فيها حاجات جميلة.
+
+أنا بحبك شديد، حب صادق وعميق في قلبي،  
+ودايماً ح أحبك أكتر مع كل يوم بيمر.
+
+ويوم ميلادك بالنسبة لي ما يوم عادي…  
+دا أهم يوم بحب أحتفل بيهو، لأنه اليوم الهداني فيه ربنا إنسانة زيك.
+
+ربنا هداني ليك في اليوم دا،  
+وعشان كدا يوم ميلادك بالنسبة لي مميز شديد.
+
+بحبك يا احلي دعاء في حياتي 
+
+</p>
+
+</div>
+</div>
+
+<div class="cake">🎂</div>
+
+<div class="date">13 / 4 / 2002</div>
+
+<script>
+
+function openLetter(){
+document.querySelector(".envelope").classList.toggle("open")
+createConfetti()
+}
+
+function createConfetti(){
+
+for(let i=0;i<80;i++){
+
+let confetti=document.createElement("div")
+
+confetti.style.position="absolute"
+confetti.style.width="8px"
+confetti.style.height="8px"
+confetti.style.background="hsl("+Math.random()*360+"deg,100%,50%)"
+confetti.style.top=Math.random()*window.innerHeight+"px"
+confetti.style.left=Math.random()*window.innerWidth+"px"
+
+document.body.appendChild(confetti)
+
+setTimeout(()=>{confetti.remove()},3000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
